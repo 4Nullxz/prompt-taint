@@ -53,7 +53,7 @@ The exact directive `prompt-taint:ignore` suppresses findings on its own source 
 
 ## CLI and exit codes
 
-The primary command is `prompt-taint scan <path>`; `python -m prompt_taint scan <path>` is equivalent. Options include `--json`, `--quiet`, `--verbose`, `--no-color`, and `--version`. JSON mode writes only JSON to stdout. Terminal output uses Rich when available, sanitizes untrusted snippets, and never enables markup from source text. Quiet mode suppresses informational output. Verbose mode includes skipped-file diagnostics on stderr.
+The primary command is `prompt-taint scan <path>`; `python -m prompt_taint scan <path>` is equivalent. Options include `--json`, `--quiet`, `--verbose`, `--no-color`, and `--version`. JSON mode writes only JSON to stdout. Terminal output uses Rich when available and includes file, line, rule ID, severity, a concise finding description, and a sanitized source snippet. Untrusted paths and snippets are rendered as plain text, never Rich markup. Quiet mode suppresses the summary and no-findings message while retaining any finding table. Verbose mode includes skipped-file diagnostics on stderr.
 
 Exit codes: `0` means scanning completed without unsuppressed HIGH findings; `1` means at least one unsuppressed HIGH finding; `2` means invalid arguments, inaccessible target, or fatal execution failure. LOW and MEDIUM findings do not fail a scan.
 
