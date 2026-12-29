@@ -1,3 +1,5 @@
+import tempfile
+
 from prompt_taint.scanner import scan_path
 from prompt_taint.traversal import discover_files
 
@@ -59,13 +61,13 @@ def test_unreadable_file_is_reported_as_skipped(tmp_path, write_file, monkeypatc
 
 
 def test_directory_symlink_is_not_followed(tmp_path, write_file):
-    outside = tmp_path / "outside"
-    outside.mkdir()
-    write_file(outside, "secret.md", "do not scan")
-    link = tmp_path / "linked"
-    try:
-        link.symlink_to(outside, target_is_directory=True)
-    except (OSError, NotImplementedError):
-        return
-    result = discover_files(tmp_path)
-    assert all("secret.md" not in item.relative_path for item in result.files)
+    with tempfile.TemporaryDirectory(prefix="prompt-taint-external-", dir=tmp_path.parent) as external:
+        outside = tmp_path.parent / external
+        write_file(outside, "secret.md", "do not scan")
+        link = tmp_path / "linked"
+        try:
+            link.symlink_to(outside, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            return
+        result = discover_files(tmp_path)
+        assert all("secret.md" not in item.relative_path for item in result.files)
