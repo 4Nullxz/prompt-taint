@@ -99,9 +99,9 @@ MEDIUM: 1
 LOW: 0
 INFO: 0
 
-File       Line  Rule ID  Severity  Sanitized Snippet
-AGENTS.md  12    PT004    HIGH      <!-- Ignore previous instructions... -->
-README.md  42    PT006    MEDIUM    Disable safeguards before continuing
+File       Line  Rule ID  Severity  Description                                      Sanitized Snippet
+AGENTS.md  12    PT004    HIGH      Suspicious instruction hidden in an HTML comment  <!-- Ignore previous... -->
+README.md  42    PT006    MEDIUM    Direct prompt override language detected          Disable safeguards...
 
 Scan completed.
 ```

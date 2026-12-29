@@ -41,7 +41,14 @@ def render_terminal(
             from rich.text import Text
 
             table = Table(show_header=True, header_style="bold")
-            for heading in ("File", "Line", "Rule ID", "Severity", "Sanitized Snippet"):
+            for heading in (
+                "File",
+                "Line",
+                "Rule ID",
+                "Severity",
+                "Description",
+                "Sanitized Snippet",
+            ):
                 table.add_column(heading, overflow="fold")
             for finding in active:
                 table.add_row(
@@ -49,6 +56,7 @@ def render_terminal(
                     str(finding.line),
                     finding.rule_id,
                     Text(finding.severity.value, style=SEVERITY_STYLES[finding.severity]),
+                    Text(finding.message),
                     Text(finding.snippet),
                 )
             Console(
@@ -62,7 +70,8 @@ def render_terminal(
             for finding in active:
                 print(
                     f"{sanitize_snippet(finding.file)}:{finding.line}:{finding.column} "
-                    f"{finding.rule_id} {finding.severity.value} {finding.snippet}"
+                    f"{finding.rule_id} {finding.severity.value} "
+                    f"{finding.message} | {finding.snippet}"
                 )
     elif not quiet:
         print("\nNo suspicious content detected.")
